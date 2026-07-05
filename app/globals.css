@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MERIDIAN — porcelain field · midnight-petrol ink · copper accent */
+:root {
+  --ink: #f4f2eb; /* porcelain page field */
+  --graphite: #fdfcf8; /* panel surface */
+  --petrol: #0e3a3f; /* midnight-teal ink */
+  --mist: #13282c; /* body ink */
+  --fog: #54666a; /* muted petrol grey */
+  --line: #d5d3c6; /* hairline */
+  --copper: #b87333; /* single accent */
+  --copper-deep: #a3641f; /* AA copper for text */
+  --blueprint: #b87333;
+  --glow: #a3641f;
+  --amber: #0e3a3f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--mist);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--petrol);
+  color: var(--ink);
+}
+
+body::-webkit-scrollbar {
+  width: 0;
+}
+
+/* visible focus for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Type system — fonts are loaded via next/font in app/layout.tsx */
+.font-display {
+  font-family: var(--font-display), "Newsreader", Georgia, serif;
+}
+.font-sans {
+  font-family: var(--font-sans), "Figtree", system-ui, sans-serif;
+}
+.font-mono {
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+}
+
+body {
+  font-family: var(--font-sans), "Figtree", system-ui, sans-serif;
+}
+
+/* Graticule background — faint petrol survey grid with copper meridian pulses */
+.bp-grid {
+  background-image: linear-gradient(rgba(14, 58, 63, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 58, 63, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 115, 51, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 180px 180px;
+}
+.bp-grid-fine {
+  background-image: linear-gradient(rgba(14, 58, 63, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 58, 63, 0.045) 1px, transparent 1px);
+  background-size: 9px 9px;
+}
+
+/* Meridian tick rule — the signature horizontal survey rule */
+.meridian-rule {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.meridian-rule::before {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--fog) 0,
+    var(--fog) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  background-position: 0 center;
+  background-size: 100% 7px;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
